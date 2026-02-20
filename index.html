@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometry Visualizer — Interactive 2D & 3D Shapes</title>
+    <meta name="description"
+        content="Explore geometry with interactive 3D models and beautifully rendered formulas for 2D shapes, 3D solids, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Ambient floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <polygon points="16,2 30,28 2,28" stroke="url(#logoGrad)" stroke-width="2" fill="none" />
+                    <circle cx="16" cy="18" r="6" stroke="url(#logoGrad)" stroke-width="2" fill="none" />
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#a78bfa" />
+                            <stop offset="1" stop-color="#06b6d4" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>Geometry Visualizer</span>
+            </a>
+            <nav class="nav">
+                <a href="#section-2d" class="nav-link active" data-section="section-2d">2D Shapes</a>
+                <a href="#section-3d" class="nav-link" data-section="section-3d">3D Shapes</a>
+                <a href="#section-misc" class="nav-link" data-section="section-misc">Formulas</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Explore <span class="gradient-text">Geometry</span></h1>
+        <p class="hero-sub">Interactive visualizations and formulas for every shape you need to know.</p>
+    </section>
+
+    <!-- ===================== 2D SHAPES ===================== -->
+    <section id="section-2d" class="section">
+        <div class="section-header">
+            <h2>Plane Figures</h2>
+            <p>Perimeters, areas, and properties of common 2D shapes</p>
+        </div>
+
+        <div class="shape-selector" id="selector-2d">
+            <button class="shape-btn active" data-shape="rectangle">Rectangle</button>
+            <button class="shape-btn" data-shape="square">Square</button>
+            <button class="shape-btn" data-shape="triangle">Triangle</button>
+            <button class="shape-btn" data-shape="right-triangle">Right Triangle</button>
+            <button class="shape-btn" data-shape="trapezoid">Trapezoid</button>
+            <button class="shape-btn" data-shape="parallelogram">Parallelogram</button>
+            <button class="shape-btn" data-shape="circle">Circle</button>
+        </div>
+
+        <div class="visualizer-layout">
+            <div class="shape-canvas-container glass-card" id="canvas-2d">
+                <!-- SVG injected by JS -->
+            </div>
+            <div class="formula-panel" id="formulas-2d">
+                <!-- Formula cards injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== 3D SHAPES ===================== -->
+    <section id="section-3d" class="section">
+        <div class="section-header">
+            <h2>Solid Figures</h2>
+            <p>Volumes and surface areas of common 3D shapes</p>
+        </div>
+
+        <div class="shape-selector" id="selector-3d">
+            <button class="shape-btn active" data-shape="cuboid">Cuboid</button>
+            <button class="shape-btn" data-shape="cube">Cube</button>
+            <button class="shape-btn" data-shape="cylinder">Cylinder</button>
+            <button class="shape-btn" data-shape="cone">Cone</button>
+            <button class="shape-btn" data-shape="square-pyramid">Sq. Pyramid</button>
+            <button class="shape-btn" data-shape="sphere">Sphere</button>
+            <button class="shape-btn" data-shape="solid-hemisphere">Hemisphere</button>
+            <button class="shape-btn" data-shape="hollow-hemisphere">Hollow Hemi.</button>
+        </div>
+
+        <div class="visualizer-layout">
+            <div class="shape-canvas-container glass-card" id="canvas-3d">
+                <canvas id="three-canvas"></canvas>
+            </div>
+            <div class="formula-panel" id="formulas-3d">
+                <!-- Formula cards injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MISCELLANEOUS ===================== -->
+    <section id="section-misc" class="section">
+        <div class="section-header">
+            <h2>Miscellaneous Formulas</h2>
+            <p>Distance, percentage, temperature, and interest</p>
+        </div>
+
+        <div class="misc-grid" id="misc-formulas">
+            <!-- Cards injected by JS -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Geometry Visualizer &bull; Built with Three.js &amp; KaTeX</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
