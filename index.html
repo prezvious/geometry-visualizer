@@ -1,138 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Geometry Visualizer — Interactive 2D & 3D Shapes</title>
-    <meta name="description"
-        content="Explore geometry with interactive 3D models and beautifully rendered formulas for 2D shapes, 3D solids, and more.">
+    <title>Pastel Geometry Studio</title>
+    <meta
+        name="description"
+        content="Explore 2D and 3D geometry with pastel visualizations, formula groups, and per-shape color controls in a static Vercel-ready site.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-    <!-- Ambient floating particles -->
-    <div class="particles" id="particles"></div>
+    <div class="page-grain" aria-hidden="true"></div>
 
-    <!-- Header -->
-    <header class="header">
-        <div class="header-inner">
-            <a href="#" class="logo">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                    <polygon points="16,2 30,28 2,28" stroke="url(#logoGrad)" stroke-width="2" fill="none" />
-                    <circle cx="16" cy="18" r="6" stroke="url(#logoGrad)" stroke-width="2" fill="none" />
-                    <defs>
-                        <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
-                            <stop stop-color="#a78bfa" />
-                            <stop offset="1" stop-color="#06b6d4" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-                <span>Geometry Visualizer</span>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="site-logo" href="#top">
+                <span class="site-logo__mark">GS</span>
+                <span class="site-logo__text">Pastel Geometry Studio</span>
             </a>
-            <nav class="nav">
-                <a href="#section-2d" class="nav-link active" data-section="section-2d">2D Shapes</a>
-                <a href="#section-3d" class="nav-link" data-section="section-3d">3D Shapes</a>
-                <a href="#section-misc" class="nav-link" data-section="section-misc">Formulas</a>
+            <nav class="site-nav" aria-label="Primary">
+                <a class="site-nav__link active" href="#section-2d" data-section="section-2d">2D atlas</a>
+                <a class="site-nav__link" href="#section-3d" data-section="section-3d">3D solids</a>
             </nav>
         </div>
     </header>
 
-    <!-- Hero -->
-    <section class="hero">
-        <h1>Explore <span class="gradient-text">Geometry</span></h1>
-        <p class="hero-sub">Interactive visualizations and formulas for every shape you need to know.</p>
-    </section>
-
-    <!-- ===================== 2D SHAPES ===================== -->
-    <section id="section-2d" class="section">
-        <div class="section-header">
-            <h2>Plane Figures</h2>
-            <p>Perimeters, areas, and properties of common 2D shapes</p>
-        </div>
-
-        <div class="shape-selector" id="selector-2d">
-            <button class="shape-btn active" data-shape="rectangle">Rectangle</button>
-            <button class="shape-btn" data-shape="square">Square</button>
-            <button class="shape-btn" data-shape="triangle">Triangle</button>
-            <button class="shape-btn" data-shape="right-triangle">Right Triangle</button>
-            <button class="shape-btn" data-shape="trapezoid">Trapezoid</button>
-            <button class="shape-btn" data-shape="parallelogram">Parallelogram</button>
-            <button class="shape-btn" data-shape="circle">Circle</button>
-        </div>
-
-        <div class="visualizer-layout">
-            <div class="shape-canvas-container glass-card" id="canvas-2d">
-                <!-- SVG injected by JS -->
+    <main id="top">
+        <section class="hero shell">
+            <div class="hero__copy">
+                <p class="eyebrow">Static and Vercel ready</p>
+                <h1>Geometry formulas with soft palettes, cleaner diagrams, and better visual memory.</h1>
+                <p class="hero__lede">
+                    Browse a larger 2D and 3D catalog, switch between formula groups, and recolor every figure with role-based pastel controls that stay consistent across the site.
+                </p>
+                <div class="hero__actions">
+                    <a class="button button--primary" href="#section-2d">Open the 2D atlas</a>
+                    <a class="button button--ghost" href="#section-3d">Jump to solids</a>
+                </div>
             </div>
-            <div class="formula-panel" id="formulas-2d">
-                <!-- Formula cards injected by JS -->
+            <div class="hero__stats">
+                <article class="stat-card surface-card">
+                    <p class="stat-card__value" id="count-2d">0</p>
+                    <p class="stat-card__label">2D figures</p>
+                </article>
+                <article class="stat-card surface-card">
+                    <p class="stat-card__value" id="count-3d">0</p>
+                    <p class="stat-card__label">3D solids</p>
+                </article>
+                <article class="stat-card surface-card">
+                    <p class="stat-card__value">4</p>
+                    <p class="stat-card__label">Color roles per figure</p>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ===================== 3D SHAPES ===================== -->
-    <section id="section-3d" class="section">
-        <div class="section-header">
-            <h2>Solid Figures</h2>
-            <p>Volumes and surface areas of common 3D shapes</p>
-        </div>
-
-        <div class="shape-selector" id="selector-3d">
-            <button class="shape-btn active" data-shape="cuboid">Cuboid</button>
-            <button class="shape-btn" data-shape="cube">Cube</button>
-            <button class="shape-btn" data-shape="cylinder">Cylinder</button>
-            <button class="shape-btn" data-shape="cone">Cone</button>
-            <button class="shape-btn" data-shape="square-pyramid">Sq. Pyramid</button>
-            <button class="shape-btn" data-shape="sphere">Sphere</button>
-            <button class="shape-btn" data-shape="solid-hemisphere">Hemisphere</button>
-            <button class="shape-btn" data-shape="hollow-hemisphere">Hollow Hemi.</button>
-        </div>
-
-        <div class="visualizer-layout">
-            <div class="shape-canvas-container glass-card" id="canvas-3d">
-                <canvas id="three-canvas"></canvas>
+        <section class="studio-section shell" id="section-2d">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">2D geometry atlas</p>
+                    <h2>Plane figures with richer formula groups and refreshed appearance.</h2>
+                </div>
+                <p class="section-heading__copy">
+                    Every selected figure pairs its variable legend, pastel diagram, and grouped formulas in one place.
+                </p>
             </div>
-            <div class="formula-panel" id="formulas-3d">
-                <!-- Formula cards injected by JS -->
+
+            <div class="studio-layout">
+                <aside class="catalog-panel surface-card">
+                    <div class="panel-heading">
+                        <p class="mini-eyebrow">Catalog</p>
+                        <h3>Pick a 2D figure</h3>
+                    </div>
+                    <div class="shape-catalog" id="selector-2d"></div>
+                </aside>
+
+                <div class="detail-panel">
+                    <section class="detail-summary surface-card">
+                        <div>
+                            <p class="mini-eyebrow">Active 2D figure</p>
+                            <h3 id="active-2d-name"></h3>
+                            <p class="detail-summary__copy" id="active-2d-summary"></p>
+                        </div>
+                        <div class="variable-legend" id="variables-2d"></div>
+                    </section>
+
+                    <div class="detail-grid">
+                        <section class="visual-card surface-card">
+                            <div class="card-heading">
+                                <div>
+                                    <p class="mini-eyebrow">Appearance</p>
+                                    <h4>Pastel diagram</h4>
+                                </div>
+                                <p class="card-heading__copy">The visual updates live as you adjust each role in the palette editor.</p>
+                            </div>
+                            <div class="visual-stage visual-stage--2d">
+                                <div class="visual-stage__inner" id="canvas-2d"></div>
+                                <div class="stage-badge" id="canvas-2d-title"></div>
+                            </div>
+                        </section>
+
+                        <section class="formula-panel surface-card">
+                            <div class="card-heading">
+                                <div>
+                                    <p class="mini-eyebrow">Formula groups</p>
+                                    <h4>Rendered with KaTeX</h4>
+                                </div>
+                                <p class="card-heading__copy">Equivalent forms stay grouped so related identities read together.</p>
+                            </div>
+                            <div class="formula-list" id="formulas-2d"></div>
+                        </section>
+
+                        <section class="palette-panel surface-card">
+                            <div class="card-heading">
+                                <div>
+                                    <p class="mini-eyebrow">Color editor</p>
+                                    <h4>Pastel locked controls</h4>
+                                </div>
+                                <p class="card-heading__copy">Choose swatches or tune hue. Saturation and lightness stay in a soft range.</p>
+                            </div>
+                            <div class="palette-controls" id="colors-2d"></div>
+                        </section>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ===================== MISCELLANEOUS ===================== -->
-    <section id="section-misc" class="section">
-        <div class="section-header">
-            <h2>Miscellaneous Formulas</h2>
-            <p>Distance, percentage, temperature, and interest</p>
-        </div>
+        <section class="studio-section shell" id="section-3d">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">3D solids</p>
+                    <h2>Updated solid formulas, expanded models, and scene-level pastel tuning.</h2>
+                </div>
+                <p class="section-heading__copy">
+                    The solid gallery keeps the static site simple while still giving each model its own stored palette.
+                </p>
+            </div>
 
-        <div class="misc-grid" id="misc-formulas">
-            <!-- Cards injected by JS -->
-        </div>
-    </section>
+            <div class="studio-layout">
+                <aside class="catalog-panel surface-card">
+                    <div class="panel-heading">
+                        <p class="mini-eyebrow">Catalog</p>
+                        <h3>Pick a 3D solid</h3>
+                    </div>
+                    <div class="shape-catalog" id="selector-3d"></div>
+                </aside>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>Geometry Visualizer &bull; Built with Three.js &amp; KaTeX</p>
-    </footer>
+                <div class="detail-panel">
+                    <section class="detail-summary surface-card">
+                        <div>
+                            <p class="mini-eyebrow">Active solid</p>
+                            <h3 id="active-3d-name"></h3>
+                            <p class="detail-summary__copy" id="active-3d-summary"></p>
+                        </div>
+                        <div class="variable-legend" id="variables-3d"></div>
+                    </section>
 
-    <!-- Scripts -->
+                    <div class="detail-grid">
+                        <section class="visual-card surface-card">
+                            <div class="card-heading">
+                                <div>
+                                    <p class="mini-eyebrow">Appearance</p>
+                                    <h4>Interactive solid</h4>
+                                </div>
+                                <p class="card-heading__copy">Drag to orbit. The scene accent updates with each stored palette.</p>
+                            </div>
+                            <div class="visual-stage visual-stage--3d" id="canvas-3d-stage">
+                                <canvas id="three-canvas"></canvas>
+                                <div class="stage-badge" id="canvas-3d-title"></div>
+                                <div class="stage-hint">Drag to orbit</div>
+                            </div>
+                        </section>
+
+                        <section class="formula-panel surface-card">
+                            <div class="card-heading">
+                                <div>
+                                    <p class="mini-eyebrow">Formula groups</p>
+                                    <h4>Updated solid reference</h4>
+                                </div>
+                                <p class="card-heading__copy">Overlapping solids use the revised formulas from the expanded geometry set.</p>
+                            </div>
+                            <div class="formula-list" id="formulas-3d"></div>
+                        </section>
+
+                        <section class="palette-panel surface-card">
+                            <div class="card-heading">
+                                <div>
+                                    <p class="mini-eyebrow">Color editor</p>
+                                    <h4>Body, wireframe, edges, scene</h4>
+                                </div>
+                                <p class="card-heading__copy">Reset one solid or clear every saved palette across the whole site.</p>
+                            </div>
+                            <div class="palette-controls" id="colors-3d"></div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-
-    <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
     <script type="module" src="app.js"></script>
 </body>
-
 </html>
