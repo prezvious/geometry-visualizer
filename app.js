@@ -1124,11 +1124,11 @@ function drawSemicircle(palette) {
 
 function drawSector(palette) {
     const svg = createSvgCanvas(palette);
-    const cx = 180;
-    const cy = 220;
-    const radius = 112;
-    const startAngle = -140;
-    const endAngle = -40;
+    const cx = 120;
+    const cy = 200;
+    const radius = 115;
+    const startAngle = -50;
+    const endAngle = 40;
     const start = polarToCartesian(cx, cy, radius, startAngle);
     const end = polarToCartesian(cx, cy, radius, endAngle);
     const path = `M ${cx} ${cy} L ${start.x} ${start.y} A ${radius} ${radius} 0 0 1 ${end.x} ${end.y} Z`;
@@ -1136,14 +1136,23 @@ function drawSector(palette) {
     appendPath(svg, path, 'role-fill');
     appendLine(svg, cx, cy, start.x, start.y, 'role-accent-solid');
     appendLine(svg, cx, cy, end.x, end.y, 'role-accent-solid');
+    const arcR = 32;
+    const arcStart = polarToCartesian(cx, cy, arcR, startAngle);
+    const arcEnd = polarToCartesian(cx, cy, arcR, endAngle);
     svg.appendChild(svgEl('path', {
-        d: `M ${cx - 28} ${cy - 10} A 34 34 0 0 1 ${cx + 15} ${cy - 30}`,
+        d: `M ${arcStart.x.toFixed(1)} ${arcStart.y.toFixed(1)} A ${arcR} ${arcR} 0 0 1 ${arcEnd.x.toFixed(1)} ${arcEnd.y.toFixed(1)}`,
         class: 'role-accent-fill',
     }));
-    appendLabel(svg, cx - 52, cy - 78, 'r');
-    appendLabel(svg, cx + 50, cy - 70, 'r');
-    appendLabel(svg, cx + 2, cy - 32, '\u03B8');
-    appendLabel(svg, cx + 88, cy - 112, 's');
+    const midAngle = (startAngle + endAngle) / 2;
+    const rLabelR = radius / 2;
+    const rLabel1 = polarToCartesian(cx, cy, rLabelR, startAngle);
+    const rLabel2 = polarToCartesian(cx, cy, rLabelR, endAngle);
+    const thetaLabel = polarToCartesian(cx, cy, arcR + 14, midAngle);
+    const sLabel = polarToCartesian(cx, cy, radius + 16, midAngle);
+    appendLabel(svg, rLabel1.x.toFixed(0) - 12, rLabel1.y.toFixed(0) - 4, 'r');
+    appendLabel(svg, Number(rLabel2.x.toFixed(0)) + 12, rLabel2.y.toFixed(0) - 4, 'r');
+    appendLabel(svg, thetaLabel.x.toFixed(0), thetaLabel.y.toFixed(0), '\u03B8');
+    appendLabel(svg, sLabel.x.toFixed(0), sLabel.y.toFixed(0), 's');
     appendDot(svg, cx, cy, 4.2);
     return svg;
 }
